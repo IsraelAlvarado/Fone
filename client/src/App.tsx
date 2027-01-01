@@ -1,0 +1,21 @@
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigation } from './components/Navigation.tsx';
+import { History } from './pages/History.tsx';
+import { Practice } from './pages/Practice.tsx';
+
+export function App() {
+  return (
+    <div className="app-shell">
+      <Navigation />
+      <main className="app-main">
+        <div className="app-content">
+          <Routes>
+            <Route path="/" element={<Practice />} />
+            <Route path="/historial" element={<History />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </div>
+      </main>
+    </div>
+  );
+}
