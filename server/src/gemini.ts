@@ -1,6 +1,6 @@
 import { GoogleGenAI } from '@google/genai';
 import { z } from 'zod';
-import type { Analysis } from '../../shared/analysis.ts';
+import type { Analysis, ModelOption } from '../../shared/analysis.ts';
 import { config } from './config.ts';
 import { AppError } from './errors.ts';
 
@@ -30,13 +30,47 @@ const systemInstruction = [
 
 const responseSchema = z.toJSONSchema(analysisSchema);
 
-const client = new GoogleGenAI({ apiKey: config.gemini.apiKey });
+const client = new GoogleGenAI({ apiKey: config.gemini.apiKey, apiVersion: config.gemini.apiVersion });
 
-export async function analyzeText(text: string): Promise<Analysis> {
+const nonTextModel = /image|tts|audio|live|embedding|robotics|computer-use/;
+
+let catalog: Promise<ModelOption[]> | undefined;
+
+async function fetchModels(): Promise<ModelOption[]> {
+  const models: ModelOption[] = [];
+  for await (const model of await client.models.list()) {
+    const id = model.name?.replace(/^models\//, '') ?? '';
+    const usable = id.startsWith('gemini') && !nonTextModel.test(id) && model.supportedActions?.includes('generateContent');
+    if (usable) models.push({ id, name: model.displayName || id });
+  }
+  return models;
+}
+
+const toProviderError = (cause: unknown) => {
+  const { status } = cause as { status?: number };
+  if (status === 429) return new AppError(429, 'RATE_LIMITED', { cause });
+  if (status === 403 || status === 404) return new AppError(502, 'MODEL_UNAVAILABLE', { cause });
+  return new AppError(502, 'PROVIDER_ERROR', { cause });
+};
+
+export async function listModels(): Promise<ModelOption[]> {
+  const { model, models } = config.gemini;
+  if (models.length) return [...new Set([model, ...models])].map((id) => ({ id, name: id }));
+  catalog ??= fetchModels();
+  try {
+    const available = await catalog;
+    return available.some(({ id }) => id === model) ? available : [{ id: model, name: model }, ...available];
+  } catch (cause) {
+    catalog = undefined;
+    throw toProviderError(cause);
+  }
+}
+
+export async function analyzeText(text: string, model = config.gemini.model): Promise<Analysis> {
   try {
     const interaction = await client.interactions.create(
       {
-        model: config.gemini.model,
+        model,
         system_instruction: systemInstruction,
         input: text,
         store: false,
@@ -47,7 +81,6 @@ export async function analyzeText(text: string): Promise<Analysis> {
     );
     return analysisSchema.parse(JSON.parse(interaction.output_text ?? ''));
   } catch (cause) {
-    const limited = (cause as { status?: number }).status === 429;
-    throw new AppError(limited ? 429 : 502, limited ? 'RATE_LIMITED' : 'PROVIDER_ERROR', { cause });
+    throw toProviderError(cause);
   }
 }

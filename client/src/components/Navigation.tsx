@@ -4,6 +4,7 @@ import { strings } from '../lib/strings.ts';
 const links = [
   { to: '/', icon: 'bi-house-fill', label: strings.nav.practice },
   { to: '/historial', icon: 'bi-clock-history', label: strings.nav.history },
+  { to: '/configuracion', icon: 'bi-gear-fill', label: strings.nav.configuration },
 ];
 
 export function Navigation() {

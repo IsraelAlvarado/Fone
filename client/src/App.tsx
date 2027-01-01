@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Navigation } from './components/Navigation.tsx';
+import { Configuration } from './pages/Configuration.tsx';
 import { History } from './pages/History.tsx';
 import { Practice } from './pages/Practice.tsx';
 
@@ -12,6 +13,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<Practice />} />
             <Route path="/historial" element={<History />} />
+            <Route path="/configuracion" element={<Configuration />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </div>

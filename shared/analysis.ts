@@ -18,4 +18,14 @@ export interface PublicConfig {
   maxTextLength: number;
 }
 
-export type ErrorCode = 'INVALID_INPUT' | 'RATE_LIMITED' | 'PROVIDER_ERROR' | 'INTERNAL_ERROR';
+export interface ModelOption {
+  id: string;
+  name: string;
+}
+
+export interface ModelList {
+  models: ModelOption[];
+  defaultModel: string;
+}
+
+export type ErrorCode = 'MODEL_UNAVAILABLE' | 'INVALID_INPUT' | 'RATE_LIMITED' | 'PROVIDER_ERROR' | 'INTERNAL_ERROR';

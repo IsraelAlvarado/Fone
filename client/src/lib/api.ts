@@ -1,4 +1,4 @@
-import type { Analysis, ErrorCode, PublicConfig } from '../../../shared/analysis.ts';
+import type { Analysis, ErrorCode, ModelList, PublicConfig } from '../../../shared/analysis.ts';
 import { settings } from './settings.ts';
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -10,9 +10,11 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export const getConfig = () => request<PublicConfig>('/config');
 
-export const analyze = (text: string) =>
+export const getModels = () => request<ModelList>('/models');
+
+export const analyze = (text: string, model?: string) =>
   request<Analysis>('/analyze', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text }),
+    body: JSON.stringify({ text, model }),
   });

@@ -2,7 +2,7 @@ import type { ErrorCode, Register } from '../../../shared/analysis.ts';
 
 export const strings = {
   appName: 'Fone',
-  nav: { practice: 'Practicar', history: 'Historial' },
+  nav: { practice: 'Practicar', history: 'Historial', configuration: 'Configuración' },
   goal: 'Meta diaria',
   prompt: '¿Qué quieres aprender a decir?',
   placeholder: 'Escribe una frase en inglés',
@@ -25,7 +25,12 @@ export const strings = {
   emptyHistory: 'Todavía no has practicado ninguna frase.',
   clear: 'Borrar historial',
   noSpeech: 'Tu navegador no permite reproducir audio.',
+  model: 'Modelo de Gemini',
+  defaultModel: (id: string) => `Predeterminado (${id})`,
+  loadingModels: 'Cargando modelos',
+  retry: 'Reintentar',
   errors: {
+    MODEL_UNAVAILABLE: 'El modelo no está disponible. Elige otro en Configuración.',
     INVALID_INPUT: 'Revisa el texto e inténtalo de nuevo.',
     RATE_LIMITED: 'Demasiadas solicitudes. Espera un momento.',
     PROVIDER_ERROR: 'El servicio de análisis no respondió. Inténtalo de nuevo.',

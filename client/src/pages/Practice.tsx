@@ -5,6 +5,7 @@ import { Lesson } from '../components/Lesson.tsx';
 import { PhraseForm } from '../components/PhraseForm.tsx';
 import { ProgressBar } from '../components/ProgressBar.tsx';
 import { useHistory } from '../hooks/useHistory.ts';
+import { useModel } from '../hooks/useModel.ts';
 import { analyze } from '../lib/api.ts';
 import { settings } from '../lib/settings.ts';
 import { strings } from '../lib/strings.ts';
@@ -13,6 +14,7 @@ export function Practice() {
   const { state } = useLocation();
   const navigate = useNavigate();
   const history = useHistory();
+  const { model } = useModel();
   const [analysis, setAnalysis] = useState<Analysis | null>(state?.analysis ?? null);
   const [text, setText] = useState('');
   const [loading, setLoading] = useState(false);
@@ -23,7 +25,7 @@ export function Practice() {
     setError('');
     setLoading(true);
     try {
-      const result = await analyze(value);
+      const result = await analyze(value, model || undefined);
       history.add(value, result);
       setAnalysis(result);
     } catch (cause) {
