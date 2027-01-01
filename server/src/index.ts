@@ -11,6 +11,7 @@ const app = express();
 const webRoot = fileURLToPath(new URL('../../client/dist', import.meta.url));
 
 app.disable('x-powered-by');
+app.set('trust proxy', config.trustProxy);
 if (config.corsOrigins.length) app.use(cors({ origin: config.corsOrigins }));
 app.use(express.json());
 app.use('/api', routes);

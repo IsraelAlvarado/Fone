@@ -13,13 +13,15 @@ const env = z
     RATE_LIMIT_WINDOW_MS: positiveInt,
     RATE_LIMIT_MAX: positiveInt,
     CORS_ORIGIN: z.string().optional(),
+    TRUST_PROXY: z.coerce.number().int().nonnegative().default(0),
   })
   .parse(process.env);
 
 export const config = {
   port: env.PORT,
   maxTextLength: env.MAX_TEXT_LENGTH,
-  corsOrigins: env.CORS_ORIGIN?.split(',').filter(Boolean) ?? [],
+  corsOrigins: env.CORS_ORIGIN?.split(',').map((origin) => origin.trim().replace(/\/+$/, '')).filter(Boolean) ?? [],
+  trustProxy: env.TRUST_PROXY,
   rateLimit: { windowMs: env.RATE_LIMIT_WINDOW_MS, limit: env.RATE_LIMIT_MAX },
   gemini: {
     apiKey: env.GEMINI_API_KEY,
