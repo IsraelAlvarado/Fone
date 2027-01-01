@@ -15,7 +15,9 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   const known =
     error instanceof AppError
       ? error
-      : error.type
+      : error.code === 'LIMIT_FILE_SIZE'
+        ? new AppError(413, 'FILE_TOO_LARGE')
+        : error.type || error.name === 'MulterError'
         ? new AppError(400, 'INVALID_INPUT')
         : new AppError(500, 'INTERNAL_ERROR');
   if (known.status >= 500) console.error(error);

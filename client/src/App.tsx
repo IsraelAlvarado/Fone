@@ -3,6 +3,7 @@ import { Navigation } from './components/Navigation.tsx';
 import { Configuration } from './pages/Configuration.tsx';
 import { History } from './pages/History.tsx';
 import { Practice } from './pages/Practice.tsx';
+import { Songs } from './pages/Songs.tsx';
 
 export function App() {
   return (
@@ -12,6 +13,7 @@ export function App() {
         <div className="app-content">
           <Routes>
             <Route path="/" element={<Practice />} />
+            <Route path="/canciones" element={<Songs />} />
             <Route path="/historial" element={<History />} />
             <Route path="/configuracion" element={<Configuration />} />
             <Route path="*" element={<Navigate to="/" replace />} />

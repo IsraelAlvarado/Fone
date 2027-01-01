@@ -12,6 +12,20 @@ export const getConfig = () => request<PublicConfig>('/config');
 
 export const getModels = () => request<ModelList>('/models');
 
+export const analyzeLink = (url: string, model?: string) =>
+  request<Analysis>('/songs/link', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url, model }),
+  });
+
+export const analyzeFile = (file: File, model?: string) => {
+  const body = new FormData();
+  if (model) body.append('model', model);
+  body.append('file', file);
+  return request<Analysis>('/songs/file', { method: 'POST', body });
+};
+
 export const analyze = (text: string, model?: string) =>
   request<Analysis>('/analyze', {
     method: 'POST',

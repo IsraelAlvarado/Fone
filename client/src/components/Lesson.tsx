@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Analysis } from '../../../shared/analysis.ts';
 import { strings } from '../lib/strings.ts';
+import { MediaPlayer } from './MediaPlayer.tsx';
 import { ProgressBar } from './ProgressBar.tsx';
 import { SegmentCard } from './SegmentCard.tsx';
 
@@ -17,6 +18,7 @@ export function Lesson({ analysis, onClose }: { analysis: Analysis; onClose: () 
       </div>
       {segment ? (
         <>
+          {analysis.media && <MediaPlayer media={analysis.media} start={segment.start} end={segment.end} />}
           <SegmentCard key={step} segment={segment} />
           <button type="button" className="btn btn-chunky btn-brand btn-lg" onClick={() => setStep(step + 1)}>
             {step + 1 < total ? strings.continue : strings.finish}

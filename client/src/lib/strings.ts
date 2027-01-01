@@ -2,7 +2,7 @@ import type { ErrorCode, Register } from '../../../shared/analysis.ts';
 
 export const strings = {
   appName: 'Fone',
-  nav: { practice: 'Practicar', history: 'Historial', configuration: 'Configuración' },
+  nav: { practice: 'Practicar', songs: 'Canciones', history: 'Historial', configuration: 'Configuración' },
   goal: 'Meta diaria',
   prompt: '¿Qué quieres aprender a decir?',
   placeholder: 'Escribe una frase en inglés',
@@ -29,7 +29,17 @@ export const strings = {
   defaultModel: (id: string) => `Predeterminado (${id})`,
   loadingModels: 'Cargando modelos',
   retry: 'Reintentar',
+  songPrompt: 'Aprende con una canción',
+  songLink: 'Enlace de YouTube o de un archivo de audio',
+  songFile: 'O sube un archivo de audio',
+  fileLimit: (megabytes: number) => `Máximo ${megabytes} MB`,
+  createLesson: 'Crear lección',
+  repeat: 'Repetir verso',
+  player: 'Reproductor',
   errors: {
+    UNSUPPORTED_MEDIA: 'Usa un enlace https de YouTube o de un archivo de audio compatible.',
+    FILE_TOO_LARGE: 'El archivo supera el tamaño permitido.',
+    NO_TRANSCRIPT: 'Gemini no entregó la transcripción. Puede bloquear letras protegidas; prueba con otro audio.',
     MODEL_UNAVAILABLE: 'El modelo no está disponible. Elige otro en Configuración.',
     INVALID_INPUT: 'Revisa el texto e inténtalo de nuevo.',
     RATE_LIMITED: 'Demasiadas solicitudes. Espera un momento.',

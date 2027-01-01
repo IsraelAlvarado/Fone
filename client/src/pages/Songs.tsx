@@ -1,0 +1,67 @@
+import { useEffect, useState, type FormEvent } from 'react';
+import type { PublicConfig } from '../../../shared/analysis.ts';
+import { Lesson } from '../components/Lesson.tsx';
+import { Loading } from '../components/Loading.tsx';
+import { useLesson } from '../hooks/useLesson.ts';
+import { useModel } from '../hooks/useModel.ts';
+import { analyzeFile, analyzeLink, getConfig } from '../lib/api.ts';
+import { strings } from '../lib/strings.ts';
+
+export function Songs() {
+  const lesson = useLesson();
+  const { model } = useModel();
+  const [config, setConfig] = useState<PublicConfig>();
+  const [link, setLink] = useState('');
+  const [file, setFile] = useState<File>();
+  const [fileUrl, setFileUrl] = useState<string>();
+
+  useEffect(() => {
+    getConfig().then(setConfig).catch(() => undefined);
+  }, []);
+
+  useEffect(() => () => {
+    if (fileUrl) URL.revokeObjectURL(fileUrl);
+  }, [fileUrl]);
+
+  const tooLarge = Boolean(file && config && file.size > config.maxAudioMb * 1024 * 1024);
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    const selected = model || undefined;
+    if (file) {
+      const url = URL.createObjectURL(file);
+      setFileUrl(url);
+      lesson.start(file.name, () => analyzeFile(file, selected), url);
+    } else {
+      lesson.start(link, () => analyzeLink(link, selected));
+    }
+  };
+
+  const close = () => {
+    lesson.close();
+    setFile(undefined);
+    setLink('');
+  };
+
+  if (lesson.loading) return <Loading />;
+  if (lesson.analysis) return <Lesson analysis={lesson.analysis} onClose={close} />;
+
+  return (
+    <form onSubmit={submit} className="d-grid gap-3">
+      <h1 className="h3 fw-black mb-0">{strings.songPrompt}</h1>
+      {lesson.error && <div className="alert alert-danger mb-0" role="alert">{lesson.error}</div>}
+      <div>
+        <label htmlFor="link" className="tile-label">{strings.songLink}</label>
+        <input id="link" type="url" className="form-control form-control-lg tile" placeholder="https://" value={link} disabled={Boolean(file)} onChange={(event) => setLink(event.target.value)} />
+      </div>
+      <div>
+        <label htmlFor="file" className="tile-label">{strings.songFile}</label>
+        <input id="file" type="file" className="form-control form-control-lg tile" accept={config?.audioExtensions.join(',')} onChange={(event) => setFile(event.target.files?.[0])} />
+        {config && <small className={tooLarge ? 'text-danger' : 'text-secondary'}>{strings.fileLimit(config.maxAudioMb)}</small>}
+      </div>
+      <button type="submit" className="btn btn-chunky btn-brand btn-lg" disabled={tooLarge || (!file && !link)}>
+        {strings.createLesson}
+      </button>
+    </form>
+  );
+}

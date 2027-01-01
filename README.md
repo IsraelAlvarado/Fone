@@ -17,4 +17,4 @@ Ambos servicios usan la raíz del repositorio.
 | Plataforma | Variables |
 | --- | --- |
 | Vercel | `VITE_API_URL=https://<api>.up.railway.app/api` |
-| Railway | `GEMINI_API_KEY`, `GEMINI_MODEL` (opcional, por defecto `gemini-flash-latest`), `GEMINI_MODELS` (opcional, limita el selector), `GEMINI_API_VERSION` (opcional), `GEMINI_THINKING_LEVEL`, `GEMINI_TIMEOUT_MS`, `MAX_TEXT_LENGTH`, `RATE_LIMIT_WINDOW_MS`, `RATE_LIMIT_MAX`, `TRUST_PROXY=1`, `CORS_ORIGIN=https://<web>.vercel.app` |
+| Railway | `GEMINI_API_KEY`, `GEMINI_MODEL` (opcional, por defecto `gemini-flash-latest`), `GEMINI_MODELS` (opcional, limita el selector), `GEMINI_API_VERSION` (opcional), `GEMINI_THINKING_LEVEL`, `GEMINI_TIMEOUT_MS`, `MAX_TEXT_LENGTH`, `MAX_AUDIO_MB` (opcional), `GEMINI_MEDIA_TIMEOUT_MS` (opcional), `RATE_LIMIT_WINDOW_MS`, `RATE_LIMIT_MAX`, `TRUST_PROXY=1`, `CORS_ORIGIN=https://<web>.vercel.app` |
