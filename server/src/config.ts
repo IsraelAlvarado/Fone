@@ -5,7 +5,7 @@ const positiveInt = z.coerce.number().int().positive();
 const env = z
   .object({
     GEMINI_API_KEY: z.string().min(1),
-    GEMINI_MODEL: z.string().min(1),
+    GEMINI_MODEL: z.string().trim().optional(),
     GEMINI_THINKING_LEVEL: z.enum(['low', 'medium', 'high']),
     GEMINI_TIMEOUT_MS: positiveInt,
     PORT: positiveInt,
@@ -25,7 +25,7 @@ export const config = {
   rateLimit: { windowMs: env.RATE_LIMIT_WINDOW_MS, limit: env.RATE_LIMIT_MAX },
   gemini: {
     apiKey: env.GEMINI_API_KEY,
-    model: env.GEMINI_MODEL,
+    model: env.GEMINI_MODEL || 'gemini-flash-latest',
     thinkingLevel: env.GEMINI_THINKING_LEVEL,
     timeout: env.GEMINI_TIMEOUT_MS,
   },
