@@ -42,7 +42,7 @@ const mediaRequest = [
   'Devuelve todos los versos u oraciones en inglés sin omitir ni resumir ninguno, incluidos los estribillos cada vez que se repiten.',
 ].join(' ');
 
-export type MediaInput = { type: 'audio'; mime_type: string; data?: string; uri?: string } | { type: 'video'; uri: string };
+export type MediaInput = { type: 'audio'; mime_type: string; data?: string; uri?: string } | { type: 'video'; uri: string; resolution?: 'low' };
 type PromptInput = string | (MediaInput | { type: 'text'; text: string })[];
 type ThinkingLevel = typeof config.gemini.thinkingLevel;
 
@@ -64,7 +64,7 @@ async function fetchModels(): Promise<ModelOption[]> {
 
 const toProviderError = (cause: unknown) => {
   const { status } = cause as { status?: number };
-  if (status === 429) return new AppError(429, 'RATE_LIMITED', { cause });
+  if (status === 429) return new AppError(429, 'QUOTA_EXCEEDED', { cause });
   if (status === 403 || status === 404) return new AppError(502, 'MODEL_UNAVAILABLE', { cause });
   return new AppError(502, 'PROVIDER_ERROR', { cause });
 };
@@ -94,7 +94,7 @@ async function generate<T extends z.ZodType>(schema: T, instruction: string, inp
         generation_config: { thinking_level: thinking },
         response_format: { type: 'text', mime_type: 'application/json', schema: z.toJSONSchema(schema) },
       },
-      { timeout, maxRetries: 1 },
+      { timeout, maxRetries: 0 },
     );
     output = interaction.output_text;
     return schema.parse(JSON.parse(output ?? ''));

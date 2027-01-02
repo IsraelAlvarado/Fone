@@ -20,6 +20,6 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
         : error.type || error.name === 'MulterError'
         ? new AppError(400, 'INVALID_INPUT')
         : new AppError(500, 'INTERNAL_ERROR');
-  if (known.status >= 500) console.error(error);
+  if (known.status >= 500 || known.cause) console.error(error);
   res.status(known.status).json({ code: known.code });
 };

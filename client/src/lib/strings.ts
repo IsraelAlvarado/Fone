@@ -36,6 +36,7 @@ export const strings = {
     NO_TRANSCRIPT: 'Gemini no entregó la transcripción. Puede bloquear letras protegidas; prueba con otro audio.',
     MODEL_UNAVAILABLE: 'El modelo no está disponible. Elige otro en Configuración.',
     INVALID_INPUT: 'Revisa el texto e inténtalo de nuevo.',
+    QUOTA_EXCEEDED: 'Se agotó la cuota de Gemini para este modelo. Elige otro en Configuración o inténtalo más tarde.',
     RATE_LIMITED: 'Demasiadas solicitudes. Espera un momento.',
     PROVIDER_ERROR: 'El servicio de análisis no respondió. Inténtalo de nuevo.',
     INTERNAL_ERROR: 'Ocurrió un error. Inténtalo de nuevo.',

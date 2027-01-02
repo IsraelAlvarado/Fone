@@ -33,7 +33,7 @@ export function parseLink(link: string): { input: MediaInput; media: Media } {
   const videoId = youtubeId(url);
   if (videoId) {
     return {
-      input: { type: 'video', uri: `https://www.youtube.com/watch?v=${videoId}` },
+      input: { type: 'video', uri: `https://www.youtube.com/watch?v=${videoId}`, resolution: 'low' },
       media: { kind: 'youtube', videoId },
     };
   }
