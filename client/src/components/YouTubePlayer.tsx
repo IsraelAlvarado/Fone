@@ -46,12 +46,11 @@ export function YouTubePlayer({ videoId, fragment, onTime, onEnd }: PlayerProps 
 
   useEffect(() => {
     if (!player || !fragment) return;
-    if (fragment.stop) return player.pauseVideo();
-    player.loadVideoById({
-      videoId,
-      startSeconds: fragment.start,
-      endSeconds: fragment.end,
-    });
+    if (fragment.stop) {
+      player.pauseVideo();
+    } else {
+      player.loadVideoById({ videoId, startSeconds: fragment.start, endSeconds: fragment.end });
+    }
   }, [player, fragment, videoId]);
 
   useEffect(() => {
