@@ -14,7 +14,8 @@ const mimeTypes: Record<string, string> = {
 
 export const audioExtensions = Object.keys(mimeTypes);
 
-export const audioMimeType = (name: string) => mimeTypes[extname(name).toLowerCase()];
+export const audioMimeType = (name: string, declared?: string) =>
+  mimeTypes[extname(name).toLowerCase()] ?? (declared === 'audio/mpeg' ? mimeTypes['.mp3'] : undefined);
 
 const youtubeId = ({ hostname, pathname, searchParams }: URL) => {
   const host = hostname.replace(/^(www|m|music)\./, '');

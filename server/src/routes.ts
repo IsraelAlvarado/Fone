@@ -46,12 +46,12 @@ routes.post('/songs/link', limiter, async (req, res) => {
   const body = linkBody.safeParse(req.body);
   if (!body.success) throw new AppError(400, 'UNSUPPORTED_MEDIA');
   const { input, media } = parseLink(body.data.url);
-  res.json({ ...(await analyzeMedia([input], await checkModel(body.data.model))), media });
+  res.json({ ...(await analyzeMedia(input, await checkModel(body.data.model))), media });
 });
 
 routes.post('/songs/file', limiter, upload.single('file'), async (req, res) => {
-  const mimeType = req.file && audioMimeType(req.file.originalname);
+  const mimeType = req.file && audioMimeType(req.file.originalname, req.file.mimetype);
   if (!req.file || !mimeType) throw new AppError(400, 'UNSUPPORTED_MEDIA');
-  const input = [{ type: 'audio' as const, data: req.file.buffer.toString('base64'), mime_type: mimeType }];
+  const input = { type: 'audio' as const, data: req.file.buffer.toString('base64'), mime_type: mimeType };
   res.json(await analyzeMedia(input, await checkModel(req.body.model)));
 });

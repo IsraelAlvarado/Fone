@@ -12,6 +12,7 @@ const env = z
     GEMINI_TIMEOUT_MS: positiveInt,
     PORT: positiveInt,
     MAX_AUDIO_MB: positiveInt.default(14),
+    GEMINI_MEDIA_THINKING_LEVEL: z.enum(['low', 'medium', 'high']).default('medium'),
     GEMINI_MEDIA_TIMEOUT_MS: positiveInt.default(180000),
     MAX_TEXT_LENGTH: positiveInt,
     RATE_LIMIT_WINDOW_MS: positiveInt,
@@ -37,6 +38,7 @@ export const config = {
     apiVersion: env.GEMINI_API_VERSION || 'v1beta',
     thinkingLevel: env.GEMINI_THINKING_LEVEL,
     timeout: env.GEMINI_TIMEOUT_MS,
+    mediaThinkingLevel: env.GEMINI_MEDIA_THINKING_LEVEL,
     mediaTimeout: env.GEMINI_MEDIA_TIMEOUT_MS,
   },
 };

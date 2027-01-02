@@ -56,7 +56,7 @@ export function Songs() {
       </div>
       <div>
         <label htmlFor="file" className="tile-label">{strings.songFile}</label>
-        <input id="file" type="file" className="form-control form-control-lg tile" accept={config?.audioExtensions.join(',')} onChange={(event) => setFile(event.target.files?.[0])} />
+        <input id="file" type="file" className="form-control form-control-lg tile" accept={config && [...config.audioExtensions, 'audio/mpeg'].join(',')} onChange={(event) => setFile(event.target.files?.[0])} />
         {config && <small className={tooLarge ? 'text-danger' : 'text-secondary'}>{strings.fileLimit(config.maxAudioMb)}</small>}
       </div>
       <button type="submit" className="btn btn-chunky btn-brand btn-lg" disabled={tooLarge || (!file && !link)}>

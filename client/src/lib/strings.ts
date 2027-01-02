@@ -26,8 +26,8 @@ export const strings = {
   loadingModels: 'Cargando modelos',
   retry: 'Reintentar',
   songPrompt: 'Analiza una canción',
-  songLink: 'Enlace de YouTube o de un archivo de audio',
-  songFile: 'O sube un archivo de audio',
+  songLink: 'Enlace de YouTube o de un MP3 u otro audio',
+  songFile: 'O sube un MP3 u otro audio',
   fileLimit: (megabytes: number) => `Máximo ${megabytes} MB`,
   player: 'Reproductor',
   errors: {
