@@ -1,16 +1,14 @@
 import type { Segment } from '../../../shared/analysis.ts';
-import { useSpeech } from '../hooks/useSpeech.ts';
 import { settings } from '../lib/settings.ts';
 import { strings } from '../lib/strings.ts';
 
 interface Props {
   segment: Segment;
   onPlayOriginal?: () => void;
+  onListen?: (rate: number) => void;
 }
 
-export function SegmentCard({ segment, onPlayOriginal }: Props) {
-  const { supported, speak } = useSpeech();
-
+export function SegmentCard({ segment, onPlayOriginal, onListen }: Props) {
   return (
     <article className="d-grid gap-3">
       <div className="tile p-3 p-sm-4">
@@ -23,20 +21,20 @@ export function SegmentCard({ segment, onPlayOriginal }: Props) {
               {strings.original}
             </button>
           )}
-          {supported && (
+          {onListen && (
             <>
-              <button type="button" className="btn btn-chunky btn-sound" onClick={() => speak(segment.english, settings.speech.rate)}>
+              <button type="button" className="btn btn-chunky btn-sound" onClick={() => onListen(settings.speech.rate)}>
                 <i className="bi bi-volume-up-fill me-2" aria-hidden="true" />
                 {strings.listen}
               </button>
-              <button type="button" className="btn btn-chunky btn-outline" onClick={() => speak(segment.english, settings.speech.slowRate)}>
+              <button type="button" className="btn btn-chunky btn-outline" onClick={() => onListen(settings.speech.slowRate)}>
                 <i className="bi bi-hourglass-split me-2" aria-hidden="true" />
                 {strings.slow}
               </button>
             </>
           )}
         </div>
-        {!supported && <small className="text-secondary">{strings.noSpeech}</small>}
+        {!onListen && <small className="text-secondary">{strings.noSpeech}</small>}
       </div>
       <dl className="row g-3 mb-0">
         <div className="col-12 col-sm-6">

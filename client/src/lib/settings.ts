@@ -4,5 +4,9 @@ export const settings = {
   sync: { intervalMs: 250, edgeSeconds: 0.5 },
   historyKey: 'fone.history',
   modelKey: 'fone.model',
-  speech: { lang: 'en-US', rate: 1, slowRate: 0.6 },
+  speech: {
+    rate: 1,
+    slowRate: 0.6,
+    voices: { original: ['en-US'], translation: ['es-US', 'es-MX', 'es-419'] },
+  },
 };
