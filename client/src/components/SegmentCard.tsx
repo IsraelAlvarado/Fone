@@ -12,7 +12,7 @@ export function SegmentCard({ segment, onPlayOriginal }: Props) {
   const { supported, speak } = useSpeech();
 
   return (
-    <article className="segment d-grid gap-3">
+    <article className="d-grid gap-3">
       <div className="tile p-3 p-sm-4">
         <p className="h3 fw-black text-break" lang="en">{segment.english}</p>
         <p className="text-secondary mb-3" lang="en-fonipa">{segment.ipa}</p>

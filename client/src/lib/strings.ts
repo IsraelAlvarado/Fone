@@ -10,6 +10,8 @@ export const strings = {
   analyzing: 'Analizando',
   results: 'Resultado',
   original: 'Original',
+  continuous: 'Reproducción continua',
+  pause: 'Pausar',
   listen: 'Escuchar',
   slow: 'Lento',
   pronunciation: 'Pronunciación',

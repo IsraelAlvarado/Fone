@@ -163,6 +163,14 @@
   background: var(--bs-body-bg);
 }
 
+.segment-active .tile {
+  border-color: var(--sound);
+}
+
+.segment-active article > .tile {
+  background: rgb(14 165 233 / 10%);
+}
+
 .segment + .segment {
   padding-top: 1.5rem;
   margin-top: 0.5rem;

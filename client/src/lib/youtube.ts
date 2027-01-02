@@ -1,5 +1,8 @@
 export interface YouTubePlayerApi {
   loadVideoById(options: { videoId: string; startSeconds: number; endSeconds?: number }): void;
+  pauseVideo(): void;
+  getCurrentTime(): number;
+  getPlayerState(): number;
   destroy(): void;
 }
 
@@ -13,6 +16,8 @@ declare global {
     onYouTubeIframeAPIReady?: () => void;
   }
 }
+
+export const playerState = { ended: 0, playing: 1 };
 
 let api: Promise<YouTubeNamespace> | undefined;
 
