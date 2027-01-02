@@ -4,7 +4,6 @@
   --sound: #0ea5e9;
   --sound-shade: #0284c7;
   --line: #e2e8f0;
-  --accent: #f97316;
   --nav-width: 15rem;
   --bs-body-font-family: 'Nunito', system-ui, sans-serif;
 }
@@ -134,22 +133,6 @@
   background: var(--sound);
 }
 
-.progress {
-  --bs-progress-height: 1rem;
-  --bs-progress-bar-bg: var(--brand);
-  --bs-progress-border-radius: 1rem;
-}
-
-.streak {
-  color: var(--accent);
-  font-size: 1.5rem;
-}
-
-.trophy {
-  color: var(--accent);
-  font-size: clamp(4rem, 20vw, 7rem);
-}
-
 .app-link i {
   font-size: 1.1rem;
 }
@@ -170,4 +153,18 @@
 .option:has(:checked) {
   border-color: var(--sound);
   background: rgb(14 165 233 / 10%);
+}
+
+.player {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding-block: 0.5rem;
+  background: var(--bs-body-bg);
+}
+
+.segment + .segment {
+  padding-top: 1.5rem;
+  margin-top: 0.5rem;
+  border-top: 4px solid var(--line);
 }

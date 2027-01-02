@@ -1,14 +1,14 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import type { PublicConfig } from '../../../shared/analysis.ts';
-import { Lesson } from '../components/Lesson.tsx';
+import { Results } from '../components/Results.tsx';
 import { Loading } from '../components/Loading.tsx';
-import { useLesson } from '../hooks/useLesson.ts';
+import { useAnalysis } from '../hooks/useAnalysis.ts';
 import { useModel } from '../hooks/useModel.ts';
 import { analyzeFile, analyzeLink, getConfig } from '../lib/api.ts';
 import { strings } from '../lib/strings.ts';
 
 export function Songs() {
-  const lesson = useLesson();
+  const request = useAnalysis();
   const { model } = useModel();
   const [config, setConfig] = useState<PublicConfig>();
   const [link, setLink] = useState('');
@@ -31,25 +31,25 @@ export function Songs() {
     if (file) {
       const url = URL.createObjectURL(file);
       setFileUrl(url);
-      lesson.start(file.name, () => analyzeFile(file, selected), url);
+      request.start(file.name, () => analyzeFile(file, selected), url);
     } else {
-      lesson.start(link, () => analyzeLink(link, selected));
+      request.start(link, () => analyzeLink(link, selected));
     }
   };
 
   const close = () => {
-    lesson.close();
+    request.close();
     setFile(undefined);
     setLink('');
   };
 
-  if (lesson.loading) return <Loading />;
-  if (lesson.analysis) return <Lesson analysis={lesson.analysis} onClose={close} />;
+  if (request.loading) return <Loading />;
+  if (request.analysis) return <Results analysis={request.analysis} onClose={close} />;
 
   return (
     <form onSubmit={submit} className="d-grid gap-3">
       <h1 className="h3 fw-black mb-0">{strings.songPrompt}</h1>
-      {lesson.error && <div className="alert alert-danger mb-0" role="alert">{lesson.error}</div>}
+      {request.error && <div className="alert alert-danger mb-0" role="alert">{request.error}</div>}
       <div>
         <label htmlFor="link" className="tile-label">{strings.songLink}</label>
         <input id="link" type="url" className="form-control form-control-lg tile" placeholder="https://" value={link} disabled={Boolean(file)} onChange={(event) => setLink(event.target.value)} />
@@ -60,7 +60,7 @@ export function Songs() {
         {config && <small className={tooLarge ? 'text-danger' : 'text-secondary'}>{strings.fileLimit(config.maxAudioMb)}</small>}
       </div>
       <button type="submit" className="btn btn-chunky btn-brand btn-lg" disabled={tooLarge || (!file && !link)}>
-        {strings.createLesson}
+        {strings.analyze}
       </button>
     </form>
   );

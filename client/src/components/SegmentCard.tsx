@@ -3,28 +3,40 @@ import { useSpeech } from '../hooks/useSpeech.ts';
 import { settings } from '../lib/settings.ts';
 import { strings } from '../lib/strings.ts';
 
-export function SegmentCard({ segment }: { segment: Segment }) {
+interface Props {
+  segment: Segment;
+  onPlayOriginal?: () => void;
+}
+
+export function SegmentCard({ segment, onPlayOriginal }: Props) {
   const { supported, speak } = useSpeech();
 
   return (
-    <article className="d-grid gap-3">
+    <article className="segment d-grid gap-3">
       <div className="tile p-3 p-sm-4">
         <p className="h3 fw-black text-break" lang="en">{segment.english}</p>
         <p className="text-secondary mb-3" lang="en-fonipa">{segment.ipa}</p>
-        {supported ? (
-          <div className="d-flex flex-wrap gap-2">
-            <button type="button" className="btn btn-chunky btn-sound" onClick={() => speak(segment.english, settings.speech.rate)}>
-              <i className="bi bi-volume-up-fill me-2" aria-hidden="true" />
-              {strings.listen}
+        <div className="d-flex flex-wrap gap-2">
+          {onPlayOriginal && (
+            <button type="button" className="btn btn-chunky btn-brand" onClick={onPlayOriginal}>
+              <i className="bi bi-play-fill me-2" aria-hidden="true" />
+              {strings.original}
             </button>
-            <button type="button" className="btn btn-chunky btn-outline" onClick={() => speak(segment.english, settings.speech.slowRate)}>
-              <i className="bi bi-hourglass-split me-2" aria-hidden="true" />
-              {strings.slow}
-            </button>
-          </div>
-        ) : (
-          <small className="text-secondary">{strings.noSpeech}</small>
-        )}
+          )}
+          {supported && (
+            <>
+              <button type="button" className="btn btn-chunky btn-sound" onClick={() => speak(segment.english, settings.speech.rate)}>
+                <i className="bi bi-volume-up-fill me-2" aria-hidden="true" />
+                {strings.listen}
+              </button>
+              <button type="button" className="btn btn-chunky btn-outline" onClick={() => speak(segment.english, settings.speech.slowRate)}>
+                <i className="bi bi-hourglass-split me-2" aria-hidden="true" />
+                {strings.slow}
+              </button>
+            </>
+          )}
+        </div>
+        {!supported && <small className="text-secondary">{strings.noSpeech}</small>}
       </div>
       <dl className="row g-3 mb-0">
         <div className="col-12 col-sm-6">

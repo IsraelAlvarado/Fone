@@ -32,11 +32,8 @@ export function useHistory() {
     setEntries(next);
   };
 
-  const today = new Date().toDateString();
-
   return {
     entries,
-    todayCount: entries.filter((entry) => new Date(entry.date).toDateString() === today).length,
     add: (text: string, analysis: Analysis) =>
       save([{ text, analysis, date: new Date().toISOString() }, ...read()].slice(0, settings.historyLimit)),
     clear: () => save([]),

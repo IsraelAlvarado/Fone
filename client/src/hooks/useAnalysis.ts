@@ -3,8 +3,8 @@ import type { Analysis, ErrorCode } from '../../../shared/analysis.ts';
 import { strings } from '../lib/strings.ts';
 import { useHistory } from './useHistory.ts';
 
-export function useLesson(initial?: Analysis) {
-  const { add, todayCount } = useHistory();
+export function useAnalysis(initial?: Analysis) {
+  const { add } = useHistory();
   const [analysis, setAnalysis] = useState(initial ?? null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -24,5 +24,5 @@ export function useLesson(initial?: Analysis) {
     }
   };
 
-  return { analysis, loading, error, todayCount, start, close: () => setAnalysis(null) };
+  return { analysis, loading, error, start, close: () => setAnalysis(null) };
 }
